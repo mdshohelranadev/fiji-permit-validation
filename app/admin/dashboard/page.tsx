@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 type Permit = {
   id: string;
@@ -135,7 +136,7 @@ export default function AdminDashboardPage() {
 
   async function logout() {
     await fetch("/api/admin/logout", { method: "POST" });
-    router.push("/admin/login");
+    router.push("/FIDPortal/view-permit-letter");
   }
 
   async function changePassword(e: React.FormEvent) {
@@ -167,6 +168,12 @@ export default function AdminDashboardPage() {
             Ministry of Immigration - Fiji
           </h1>
           <div className="flex items-center gap-3 text-[14px]">
+            <Link
+              href="/FIDPortal/view-permit-letter"
+              className="rounded-full border border-slate-300 px-4 py-2 font-semibold"
+            >
+              View Site
+            </Link>
             <span className="hidden text-slate-500 sm:inline">
               Signed in as <b className="text-slate-900">{username}</b>
             </span>

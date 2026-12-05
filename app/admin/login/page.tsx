@@ -107,7 +107,7 @@ export default function AdminLoginPage() {
             </form>
           )}
           <p className="mt-6 text-center text-[13px] text-slate-500">
-            <Link href="/" className="underline underline-offset-2">
+            <Link href="/FIDPortal/view-permit-letter" className="underline underline-offset-2">
               ← Back to validation page
             </Link>
           </p>

@@ -4,12 +4,14 @@ A same-to-same UI replica of the Fiji Ministry of Immigration validation
 page, built as **one Next.js project — frontend and backend together**.
 No separate backend server.
 
-- Public page `/` — Passport No + Permit / Exemption / Application No,
+- Public page `/FIDPortal/view-permit-letter` — Passport No + Permit / Exemption / Application No,
   Verify calls the server API. Permit details are returned **only** on an
   exact match of both numbers. Wrong numbers show “No record found”,
-  empty fields show “Mandatory”.
+  empty fields show “Mandatory”. The bare root `/` redirects to
+  `/FIDPortal/view-permit-letter`.
 - Admin login `/admin/login` — first visit creates the first admin
   username/password (hashed with bcrypt, no default credentials in code).
+  The public page does not link to it — go to `/admin/login` directly.
 - Admin dashboard `/admin/dashboard` — stats, permit add/edit/delete
   with search, recent verification attempts, change password, logout.
 
@@ -32,7 +34,8 @@ npm run seed
 npm run dev
 ```
 
-Open http://localhost:3000
+Open http://localhost:3000/FIDPortal/view-permit-letter
+(the root http://localhost:3000 redirects there)
 
 Seeded sample record (the only record in the database after seeding):
 
@@ -49,7 +52,7 @@ numbers show “No record found”.
 
 ## Admin
 
-1. Go to `/admin/login`.
+1. Go to `/admin/login` (not linked from the public page).
 2. First run: create your admin username and password (min 8 characters).
 3. Log in and use `/admin/dashboard` to add real permits.
    Real permit data must be added from the dashboard — it is **never**
