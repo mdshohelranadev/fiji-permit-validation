@@ -1,0 +1,60 @@
+// Prisma schema for the Fiji Permit / Exemption / PIUplift Validation site.
+// SQLite for local/dev. For production, change provider to mysql/postgresql
+// and set DATABASE_URL accordingly — the models stay the same.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Permit {
+  id             String   @id @default(cuid())
+  applicantName  String
+  nationality    String?
+  dob            String?
+  passportNo     String
+  permitNo       String
+  permitType     String
+  validityStart  String
+  validityEnd    String
+  referenceNo    String?
+  employer       String?
+  occupation     String?
+  status         String   @default("VALID")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([passportNo, permitNo])
+  @@index([passportNo])
+  @@index([permitNo])
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  username     String         @unique
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  sessions     AdminSession[]
+}
+
+model AdminSession {
+  id        String    @id @default(cuid())
+  token     String    @unique
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+}
+
+model VerificationAttempt {
+  id         String   @id @default(cuid())
+  passportNo String
+  permitNo   String
+  found      Boolean
+  ip         String?
+  createdAt  DateTime @default(now())
+}
